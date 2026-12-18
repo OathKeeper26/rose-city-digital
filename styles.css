@@ -1,0 +1,270 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Share Tech Mono', monospace;
+  background-color: #232120;
+  color: #ece7e1;
+  line-height: 1.6;
+  background-image: radial-gradient(circle at top left, rgba(22,148,162,0.07), transparent), radial-gradient(circle at bottom right, rgba(217,51,68,0.05), transparent);
+  overflow-x: hidden;
+}
+
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+a {
+  color: #d93344;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #1694a2;
+}
+
+header {
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 1px solid #d93344;
+}
+
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.brand-logo {
+  width: min(380px, 85vw);
+  height: auto;
+}
+
+header p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+.services {
+  max-width: 640px;
+  margin: 0.75rem auto 0;
+  font-size: 1rem;
+  color: #cfc8c0;
+}
+
+.main-nav {
+  margin-top: 1.25rem;
+}
+
+.main-nav a {
+  margin: 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.socials {
+  margin-top: 1rem;
+}
+
+.socials a {
+  margin: 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+section {
+  padding: 3rem 2rem;
+  border-bottom: 1px solid rgba(217,51,68,0.12);
+}
+
+section h2 {
+  color: #d93344;
+  margin-bottom: 1.5rem;
+}
+
+.projects, .past-projects {
+  display: grid;
+  gap: 2rem;
+}
+
+.project, .past-project {
+  background: #2e2a28;
+  border: 1px solid rgba(217,51,68,0.25);
+  padding: 1rem;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project:hover, .past-project:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 10px rgba(217,51,68,0.25);
+}
+
+.project h3 {
+  color: #d93344;
+  margin-bottom: 0.5rem;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 0.75rem;
+  background: #d93344;
+  color: #fff;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #1694a2;
+  color: #fff;
+}
+
+.past-project {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.site-title {
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #d93344;
+  text-shadow: 0 0 5px rgba(217,51,68,0.6);
+}
+
+.images {
+  flex: 1;
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.images img {
+  width: 250px;
+  height: 200px;
+  border-radius: 5px;
+  border: 1px solid rgba(217,51,68,0.4);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.images img:hover {
+  transform: scale(1.05);
+}
+
+.image-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.6rem;
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(217,51,68,0.25);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1rem;
+  padding: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.prev-btn {
+  left: 0.5rem;
+}
+
+.next-btn {
+  right: 0.5rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(217,51,68,0.35);
+  cursor: pointer;
+}
+
+.dot.active {
+  background-color: #d93344;
+}
+
+.description {
+  flex: 1;
+  min-width: 250px;
+  align-self: center;
+}
+
+.description p {
+  margin-bottom: 1rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #a89f96;
+}
+
+@media (max-width: 768px) {
+  .past-project {
+    flex-direction: column;
+  }
+
+  .images {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .images img {
+    width: 100%;
+  }
+}
+
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border: 2px solid #d93344;
+  border-radius: 10px;
+}
